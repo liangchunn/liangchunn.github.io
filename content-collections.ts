@@ -7,12 +7,13 @@ import remarkGfm from "remark-gfm";
 import rehypeToc from "rehype-toc";
 import rehypePrettyCode from "rehype-pretty-code";
 import { getLangIcon } from "./plugins/getLangIcon";
+import { z } from "zod";
 
 const posts = defineCollection({
   name: "posts",
   directory: "posts",
   include: "**/*.md",
-  schema: (z) => ({
+  schema: z.object({
     title: z.string(),
     description: z.string(),
     date: z.string(),

@@ -9,7 +9,8 @@ export const generateStaticParams = async () => {
   return uniqueTags.map((tag) => ({ tag }));
 };
 
-export const generateMetadata = ({ params }: { params: { tag: string } }) => {
+export const generateMetadata = async (props: { params: Promise<{ tag: string }> }) => {
+  const params = await props.params;
   const allTags = allPosts.flatMap((post) => post.tags ?? []);
   const uniqueTags = [...new Set(allTags)];
   if (!uniqueTags.includes(params.tag)) {
@@ -20,7 +21,8 @@ export const generateMetadata = ({ params }: { params: { tag: string } }) => {
   };
 };
 
-export default function Tag({ params }: { params: { tag: string } }) {
+export default async function Tag(props: { params: Promise<{ tag: string }> }) {
+  const params = await props.params;
   const posts = allPosts.filter(
     (post) => post.tags?.includes(params.tag) ?? false
   );
