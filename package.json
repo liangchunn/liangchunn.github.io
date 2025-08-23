@@ -7,7 +7,7 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@content-collections/core": "^0.11.0",
@@ -44,5 +44,8 @@
   "overrides": {
     "@types/react": "19.1.11",
     "@types/react-dom": "19.1.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1"
   }
 }
