@@ -5,6 +5,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Tags",
+  alternates: { canonical: "/tags" },
 };
 
 export default function TagsPage() {

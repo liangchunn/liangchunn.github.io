@@ -18,6 +18,7 @@ export const generateMetadata = async (props: { params: Promise<{ tag: string }>
   }
   return {
     title: `#${params.tag}`,
+    alternates: { canonical: `/tags/${params.tag}` },
   };
 };
 

@@ -5,6 +5,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Posts",
+  alternates: { canonical: "/posts" },
 };
 
 export default function AllPosts() {

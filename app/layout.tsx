@@ -11,6 +11,7 @@ import Footer from "components/Footer";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://liangchun.me"),
   title: {
     template: "%s | Liang Chun",
     default: "Liang Chun",
