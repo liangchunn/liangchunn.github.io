@@ -15,6 +15,7 @@ const posts = defineCollection({
   include: "**/*.md",
   schema: z.object({
     title: z.string(),
+    content: z.string(),
     description: z.string(),
     date: z.string(),
     tags: z.string().array(),
@@ -77,5 +78,5 @@ const posts = defineCollection({
 });
 
 export default defineConfig({
-  collections: [posts],
+  content: [posts],
 });
