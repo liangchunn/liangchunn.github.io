@@ -10,7 +10,11 @@ export const generateMetadata = async (props: { params: Promise<{ slug: string }
   if (!post) {
     throw new Error("invalid slug");
   }
-  return { title: post.title, description: post.description };
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: `/posts/${post.slug}` },
+  };
 };
 
 const PostLayout = async (props: { params: Promise<{ slug: string }> }) => {
