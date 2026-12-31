@@ -2,6 +2,7 @@ import Header from "components/Header";
 import { allPosts } from "content-collections";
 import { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 
 export const metadata: Metadata = {
   title: "Tags",
@@ -21,12 +22,10 @@ export default function TagsPage() {
         <p>
           {uniqueTags.map((tag, index) => {
             return (
-              <>
-                <Link href={`/tags/${tag}`} key={tag}>
-                  {tag}
-                </Link>
+              <Fragment key={tag}>
+                <Link href={`/tags/${tag}`}>{tag}</Link>
                 {index === lastIndex ? null : " • "}
-              </>
+              </Fragment>
             );
           })}
         </p>
